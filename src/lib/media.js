@@ -12,6 +12,10 @@ export const heroImages = {
     src: "/media/hero/acceuil1.jpeg",
     alt: "Apprenants du centre de formation NEWS AFRICA",
   },
+  about: {
+    src: "/media/hero/etudiant.jpg",
+    alt: "Apprenants africains en formation professionnelle NEWS AFRICA",
+  },
   building: {
     src: "/media/services/chantier/nos-realisations.jpg",
     alt: "Réalisation bâtiment NEWS AFRICA",
@@ -48,11 +52,11 @@ export const formationImagesBySlug = {
     alt: "Formation architecture NEWS AFRICA",
   },
   "electricite-batiment": {
-    src: "/media/formations/electricité/electricite.jpg",
+    src: "/media/formations/electricite/electricite.jpg",
     alt: "Formation électricité bâtiment NEWS AFRICA",
   },
   "electricite-industrielle": {
-    src: "/media/formations/electricité/electricite.jpg",
+    src: "/media/formations/electricite/electricite.jpg",
     alt: "Formation électricité industrielle NEWS AFRICA",
   },
   plomberie: {
@@ -100,7 +104,7 @@ export const workshopImages = {
     alt: "Atelier bâtiment NEWS AFRICA",
   },
   electricity: {
-    src: "/media/formations/electricité/electricite.jpg",
+    src: "/media/formations/electricite/electricite.jpg",
     alt: "Atelier électricité NEWS AFRICA",
   },
   plumbing: {
@@ -139,11 +143,11 @@ export const serviceImagesBySlug = {
     alt: "Service QHSE NEWS AFRICA",
   },
   "electricite-batiment": {
-    src: "/media/formations/electricité/electricite.jpg",
+    src: "/media/formations/electricite/electricite.jpg",
     alt: "Service électricité bâtiment NEWS AFRICA",
   },
   "electricite-industrielle": {
-    src: "/media/formations/electricité/electricite.jpg",
+    src: "/media/formations/electricite/electricite.jpg",
     alt: "Service électricité industrielle NEWS AFRICA",
   },
 };
@@ -155,12 +159,12 @@ export const fallbackServiceImage = {
 
 export const projectImages = [
   {
-    src: "/media/services/chantier/nos-realisations.jpg",
-    alt: "Projet bâtiment NEWS AFRICA",
+    src: "/media/partenaires/DIBAMBA.webp",
+    alt: "Réhabilitation du circuit électrique de la Mairie de DIBAMBA",
   },
   {
-    src: "/media/services/chantier/nos-realisations-2.jpg",
-    alt: "Réalisation chantier NEWS AFRICA",
+    src: "/media/partenaires/CAMPOST.jpg",
+    alt: "Maintenance des climatiseurs à la CAMPOST",
   },
   {
     src: "/media/Soutenance/soutenance.jpg",
@@ -168,6 +172,17 @@ export const projectImages = [
   },
   {
     src: "/media/Soutenance/soutenance (2).jpg",
-    alt: "Photos soutenance NEWS AFRICA",
+    alt: "Soutenance au centre de formation NEWS AFRICA",
+  },
+];
+
+export const soutenanceImages = [
+  {
+    src: "/media/Soutenance/soutenance.jpg",
+    alt: "Soutenance des apprenants NEWS AFRICA",
+  },
+  {
+    src: "/media/Soutenance/soutenance (2).jpg",
+    alt: "Soutenance au centre de formation NEWS AFRICA",
   },
 ];

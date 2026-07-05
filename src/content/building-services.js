@@ -1,3 +1,7 @@
+function createService(slug, title, description) {
+  return { slug, title, description };
+}
+
 export const buildingServicesOverview = {
   title: "Des Réalisations Concrètes",
   positioning:
@@ -9,81 +13,131 @@ export const buildingServicesOverview = {
 };
 
 export const buildingServices = [
-  { slug: "maconnerie", title: "Maçonnerie", description: null },
-  { slug: "dessin-batiment", title: "Dessin Bâtiment", description: null },
-  { slug: "securite-incendie", title: "Sécurité Incendie", description: null },
-  {
-    slug: "serrurier-depanneur-installateur",
-    title: "Serrurier Dépanneur Installateur",
-    description: null,
-  },
-  {
-    slug: "plomberie-industrielle",
-    title: "Plomberie Industrielle",
-    description: null,
-  },
-  { slug: "charpente", title: "Charpente", description: null },
-  {
-    slug: "coffrage-bois-ferraillage",
-    title: "Coffrage bois / Ferraillage",
-    description: null,
-  },
-  { slug: "carrelage", title: "Carrelage", description: null },
-  { slug: "plomberie", title: "Plomberie", description: null },
-  { slug: "platre", title: "Plâtre", description: null },
-  {
-    slug: "climatisation-batiment",
-    title: "Climatisation du bâtiment",
-    description: null,
-  },
-  {
-    slug: "electricite-batiment",
-    title: "Électricité du bâtiment",
-    description: null,
-  },
-  {
-    slug: "electricite-industrielle",
-    title: "Électricité Industrielle",
-    description: null,
-  },
-  { slug: "peinture", title: "Peinture", description: null },
-  {
-    slug: "energie-renouvelable",
-    title: "Énergie renouvelable",
-    description: null,
-  },
-  { slug: "soudure", title: "Soudure", description: null },
-  {
-    slug: "geometre-topographe",
-    title: "Géomètre / Topographe",
-    description: null,
-  },
-  {
-    slug: "voirie-reseaux-divers",
-    title: "Voirie et Réseaux Divers",
-    description: null,
-  },
-  {
-    slug: "decoration-interieur",
-    title: "Décoration d'intérieur",
-    description: null,
-  },
-  { slug: "geotechnique", title: "Géotechnique", description: null },
-  { slug: "etancheite", title: "Étanchéité", description: null },
-  { slug: "qhse", title: "QHSE", description: null },
+  createService(
+    "maconnerie",
+    "Maçonnerie",
+    "Travaux de construction, élévation, reprise et finition des ouvrages maçonnés pour des projets solides et durables.",
+  ),
+  createService(
+    "dessin-batiment",
+    "Dessin Bâtiment",
+    "Préparation de plans, esquisses et documents techniques utiles à l'étude et à l'exécution des projets.",
+  ),
+  createService(
+    "securite-incendie",
+    "Sécurité Incendie",
+    "Mise en place de solutions de prévention, signalisation et accompagnement sécurité pour les bâtiments.",
+  ),
+  createService(
+    "serrurier-depanneur-installateur",
+    "Serrurier Dépanneur Installateur",
+    "Installation, entretien et dépannage des systèmes de fermeture pour bâtiments professionnels et résidentiels.",
+  ),
+  createService(
+    "plomberie-industrielle",
+    "Plomberie Industrielle",
+    "Interventions sur réseaux techniques, installations et maintenance de plomberie pour usages professionnels.",
+  ),
+  createService(
+    "charpente",
+    "Charpente",
+    "Travaux de charpente, assemblage et préparation de structures adaptées aux contraintes du projet.",
+  ),
+  createService(
+    "coffrage-bois-ferraillage",
+    "Coffrage bois / Ferraillage",
+    "Préparation des coffrages et armatures nécessaires aux ouvrages en béton armé.",
+  ),
+  createService(
+    "carrelage",
+    "Carrelage",
+    "Pose de revêtements de sols et murs avec une attention portée à l'alignement, la finition et la durabilité.",
+  ),
+  createService(
+    "plomberie",
+    "Plomberie",
+    "Installation, réparation et maintenance des réseaux d'eau, évacuations et équipements sanitaires.",
+  ),
+  createService(
+    "platre",
+    "Plâtre",
+    "Réalisation d'ouvrages en plâtre, finitions murales et éléments décoratifs intérieurs.",
+  ),
+  createService(
+    "climatisation-batiment",
+    "Climatisation du bâtiment",
+    "Installation, entretien et maintenance des systèmes de climatisation pour espaces professionnels et privés.",
+  ),
+  createService(
+    "electricite-batiment",
+    "Électricité du bâtiment",
+    "Installation, contrôle et maintenance des réseaux électriques dans les bâtiments.",
+  ),
+  createService(
+    "electricite-industrielle",
+    "Électricité Industrielle",
+    "Intervention sur équipements électriques industriels, armoires, protections et maintenance technique.",
+  ),
+  createService(
+    "peinture",
+    "Peinture",
+    "Travaux de préparation, peinture et finition pour valoriser et protéger les espaces intérieurs et extérieurs.",
+  ),
+  createService(
+    "energie-renouvelable",
+    "Énergie renouvelable",
+    "Accompagnement technique pour solutions énergétiques modernes adaptées aux besoins du bâtiment.",
+  ),
+  createService(
+    "soudure",
+    "Soudure",
+    "Travaux d'assemblage, réparation et fabrication métallique pour usages bâtiment et techniques.",
+  ),
+  createService(
+    "geometre-topographe",
+    "Géomètre / Topographe",
+    "Relevés, mesures et appui technique pour l'implantation et le suivi des projets.",
+  ),
+  createService(
+    "voirie-reseaux-divers",
+    "Voirie et Réseaux Divers",
+    "Appui aux travaux de voirie, réseaux et aménagements extérieurs.",
+  ),
+  createService(
+    "decoration-interieur",
+    "Décoration d'intérieur",
+    "Conseil, aménagement et finitions décoratives pour des espaces fonctionnels et harmonieux.",
+  ),
+  createService(
+    "geotechnique",
+    "Géotechnique",
+    "Accompagnement technique lié à la compréhension des sols et aux contraintes de construction.",
+  ),
+  createService(
+    "etancheite",
+    "Étanchéité",
+    "Travaux de protection contre les infiltrations et traitement des zones exposées à l'humidité.",
+  ),
+  createService(
+    "qhse",
+    "QHSE",
+    "Accompagnement qualité, hygiène, sécurité et environnement pour organiser des interventions plus sûres.",
+  ),
 ];
 
 export const buildingProjects = [
   {
     title: "Projet de Réhabilitation du circuit électrique de la Mairie de DIBAMBA",
     category: "Électricité",
-    description: null,
-    media: [],
+    description:
+      "Intervention technique sur le circuit électrique afin d'améliorer la sécurité et la fiabilité des installations.",
+    media: ["/media/partenaires/DIBAMBA.webp"],
   },
   {
     title: "Maintenance des climatiseurs à la CAMPOST",
     category: "Climatisation",
-    description: null,
-    media: [],
+    description:
+      "Maintenance des équipements de climatisation pour assurer le confort, la performance et la continuité du service.",
+    media: ["/media/partenaires/CAMPOST.jpg"],
   },
 ];

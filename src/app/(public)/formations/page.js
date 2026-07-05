@@ -66,7 +66,7 @@ export default function FormationsPage() {
         <section className="bg-white py-16 sm:py-24" id="catalogue">
           <Container>
             <SectionHeading
-              description="À compléter"
+              description="Chaque parcours associe théorie, pratique en atelier et mises en situation pour préparer les apprenants aux réalités des entreprises."
               eyebrow="Catalogue formations"
               title="Filières disponibles"
             />
@@ -93,7 +93,7 @@ export default function FormationsPage() {
                       {displayText(program.title)}
                     </h2>
                     <p className="mt-3 text-sm leading-6 text-[var(--color-muted)]">
-                      {displayText(program.description ?? "À compléter")}
+                      {displayText(program.description)}
                     </p>
                     <div className="mt-5 grid grid-cols-2 gap-3 text-sm">
                       <div className="rounded-md bg-[var(--background)] p-3">
@@ -104,7 +104,9 @@ export default function FormationsPage() {
                       </div>
                       <div className="rounded-md bg-[var(--background)] p-3">
                         <p className="font-semibold text-[var(--color-forest)]">Niveau</p>
-                        <p className="mt-1 text-[var(--color-muted)]">À compléter</p>
+                        <p className="mt-1 text-[var(--color-muted)]">
+                          {displayText(program.level)}
+                        </p>
                       </div>
                     </div>
                     <Button className="mt-6 w-full" href={`/formations/${program.slug}`} variant="light">

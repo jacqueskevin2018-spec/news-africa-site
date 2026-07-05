@@ -1,4 +1,4 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import { SiteShell } from "@/components/layout/site-shell";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -8,7 +8,7 @@ import { buildingProjects, buildingServicesOverview } from "@/content/building-s
 import { contactInfo } from "@/content/contact";
 import { downloadableDocuments } from "@/content/documents";
 import { homeHero, homeHighlights, homePillars } from "@/content/home";
-import { moodleAccessPoints, moodleOverview } from "@/content/moodle";
+import { moodleOverview } from "@/content/moodle";
 import { projects } from "@/content/projects";
 import { siteIdentity, siteValues } from "@/content/site";
 import { trainingOverview, trainingPrograms } from "@/content/training";
@@ -50,7 +50,7 @@ export default function HomePage() {
   const primaryDocuments = downloadableDocuments.slice(0, 2);
   const realizationItems = [
     ...buildingProjects,
-    ...projects.filter((project) => project.category !== "BÃ¢timent"),
+    ...projects.filter((project) => project.category !== "Bâtiment"),
     ...aboutReferences.filter((reference) => reference.title === "Photos soutenances"),
   ];
 
@@ -207,7 +207,7 @@ function TrainingSection() {
 
 function WhyChooseSection() {
   const values = siteValues.filter((value) =>
-    ["QualitÃ©", "Innovation", "DÃ©veloppement humain"].includes(value),
+    ["Qualité", "Innovation", "Développement humain"].includes(value),
   );
 
   return (
@@ -275,8 +275,6 @@ function RealizationsSection({ items }) {
 }
 
 function MoodleSection() {
-  const access = moodleAccessPoints[0];
-
   return (
     <section className="bg-[var(--color-sky)] py-16 sm:py-24">
       <Container>
@@ -293,7 +291,7 @@ function MoodleSection() {
             </p>
             <Button
               className="mt-7"
-              href={access?.url ?? whatsappUrl("Bonjour NEWS AFRICA, je souhaite rejoindre un cours en ligne. Merci de me donner les informations.")}
+              href={whatsappUrl("Bonjour NEWS AFRICA, je souhaite rejoindre un cours en ligne. Merci de me donner les informations.")}
               variant="dark"
             >
               Rejoindre un cours
@@ -319,7 +317,7 @@ function DocumentsSection({ documents }) {
     <section className="bg-white py-16 sm:py-24">
       <Container>
         <SectionHeading
-          description="À compléter"
+          description="Retrouvez les documents utiles aux inscriptions et l'accès à la banque d'épreuves réservée aux apprenants."
           eyebrow="Documents"
           title="Documents disponibles"
         />
@@ -380,3 +378,4 @@ function ContactSection() {
     </section>
   );
 }
+

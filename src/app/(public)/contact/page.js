@@ -45,7 +45,7 @@ export default function ContactPage() {
           <Container className="grid gap-8 lg:grid-cols-[0.75fr_1fr]">
             <div>
               <SectionHeading
-                description="À compléter"
+                description={displayText(contactInfo.zone)}
                 eyebrow="Informations centre"
                 title={siteIdentity.trainingCenterName}
               />
@@ -67,7 +67,7 @@ export default function ContactPage() {
                     WhatsApp
                   </p>
                   <p className="mt-3 text-[var(--color-muted)]">
-                    {contactInfo.whatsapp[0] ?? "À compléter"}
+                    {contactInfo.whatsapp[0]}
                   </p>
                   <Button className="mt-4" href={whatsappUrl()} variant="light">
                     Demander une inscription

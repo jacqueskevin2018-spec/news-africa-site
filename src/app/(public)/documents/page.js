@@ -1,4 +1,4 @@
-import { SiteShell } from "@/components/layout/site-shell";
+﻿import { SiteShell } from "@/components/layout/site-shell";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -32,7 +32,7 @@ export default function DocumentsPage() {
               Espace documents NEWS AFRICA
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-8 text-white/78">
-              À compléter
+              {"Consultez les documents utiles au parcours apprenant et demandez l'accès à la banque d'épreuves premium."}
             </p>
           </Container>
         </section>
@@ -40,7 +40,7 @@ export default function DocumentsPage() {
         <section className="bg-white py-16 sm:py-24">
           <Container>
             <SectionHeading
-              description="Brochures et informations générales."
+              description="Brochures et informations gÃ©nÃ©rales."
               eyebrow="Documents gratuits"
               title="Ressources disponibles"
             />
@@ -72,7 +72,7 @@ export default function DocumentsPage() {
             <div>
               <SectionHeading
                 description={displayText(premiumExamBank.accessLabel)}
-                eyebrow="Banque d'épreuves PREMIUM"
+                eyebrow="Banque d'Ã©preuves PREMIUM"
                 title={displayText(premiumExamBank.title)}
               />
               <ol className="mt-8 grid gap-3">
@@ -91,21 +91,21 @@ export default function DocumentsPage() {
             </div>
             <div className="rounded-lg border border-[var(--color-line)] bg-white p-6 shadow-sm">
               <p className="text-sm font-bold uppercase text-[var(--color-emerald)]">
-                {"Entrer votre code d'accès"}
+                {"Entrer votre code d'accÃ¨s"}
               </p>
               <div className="mt-5 flex flex-col gap-3 sm:flex-row">
                 <input
                   className="min-h-12 flex-1 rounded-md border border-[var(--color-line)] px-4"
-                  placeholder={"Code d'accès"}
+                  placeholder={"Code d'accÃ¨s"}
                 />
-                <Button>Déverrouiller</Button>
+                <Button>DÃ©verrouiller</Button>
               </div>
               <Button
                 className="mt-4 w-full"
                 href={whatsappUrl(examBankAccessMessage)}
                 variant="dark"
               >
-                {"Demander le code d'accès"}
+                {"Demander le code d'accÃ¨s"}
               </Button>
               <div className="mt-8 grid gap-3">
                 {premiumDocuments.map((document) => (
@@ -117,7 +117,7 @@ export default function DocumentsPage() {
                       {displayText(document.title)}
                     </span>
                     <span className="text-sm text-[var(--color-muted)]">
-                      Verrouillé
+                      VerrouillÃ©
                     </span>
                   </div>
                 ))}

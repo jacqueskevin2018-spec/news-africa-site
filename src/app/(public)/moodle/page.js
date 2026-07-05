@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import {
-  moodleAccessPoints,
   moodleAdvantages,
   moodleCourses,
   moodleOverview,
@@ -20,7 +19,6 @@ export const metadata = {
 };
 
 export default function MoodlePage() {
-  const access = moodleAccessPoints[0];
   const availableCourses = moodleCourses.length ? moodleCourses : trainingPrograms.slice(0, 6);
 
   return (
@@ -36,11 +34,11 @@ export default function MoodlePage() {
                 {displayText(moodleOverview.title)}
               </h1>
               <p className="mt-5 max-w-2xl text-lg leading-8 text-white/78">
-                À compléter
+                {displayText(moodleOverview.description)}
               </p>
               <Button
                 className="mt-8"
-                href={access?.url ?? whatsappUrl("Bonjour NEWS AFRICA, je souhaite rejoindre un cours en ligne. Merci de me donner les informations.")}
+                href={whatsappUrl("Bonjour NEWS AFRICA, je souhaite rejoindre un cours en ligne. Merci de me donner les informations.")}
               >
                 Rejoindre un cours
               </Button>
@@ -86,7 +84,7 @@ export default function MoodlePage() {
         <section className="bg-[var(--background)] py-16 sm:py-24">
           <Container>
             <SectionHeading
-              description="À compléter"
+              description="Les cours en ligne prolongent les apprentissages du centre et facilitent l'accès aux ressources pédagogiques."
               eyebrow="Catalogue cours disponibles"
               title="Cours en ligne"
             />
@@ -100,7 +98,7 @@ export default function MoodlePage() {
                     {displayText(course.title)}
                   </h2>
                   <p className="mt-3 text-sm text-[var(--color-muted)]">
-                    {displayText(course.description ?? "À compléter")}
+                    {displayText(course.description)}
                   </p>
                 </article>
               ))}

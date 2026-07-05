@@ -4,23 +4,23 @@ export const downloadableDocuments = [
     category: "Inscription",
     type: "pdf",
     sourceFile: "fiche dinscription.pdf",
-    price: null,
+    price: "",
     url: "/media/documents/fiche-inscription.pdf.pdf",
   },
   {
     title: "Banque d'épreuve téléchargeable",
     category: "Anciens sujets d'examens",
     type: "collection",
-    sourceFile: null,
+    sourceFile: "",
     price: "1000 FCFA",
-    url: null,
+    url: "",
   },
   {
     title: "Sujet 1",
     category: "Anciens sujets d'examens",
     type: "pdf",
     sourceFile: "epreuve 1.pdf",
-    price: null,
+    price: "",
     url: "/media/documents/epreuve 1.pdf",
   },
   {
@@ -28,7 +28,7 @@ export const downloadableDocuments = [
     category: "Anciens sujets d'examens",
     type: "pdf",
     sourceFile: "epreuve 2.pdf",
-    price: null,
+    price: "",
     url: "/media/documents/epreuve 2.pdf",
   },
   {
@@ -36,7 +36,7 @@ export const downloadableDocuments = [
     category: "Anciens sujets d'examens",
     type: "pdf",
     sourceFile: "epreuve 3.pdf",
-    price: null,
+    price: "",
     url: "/media/documents/epreuve 3.pdf",
   },
   {
@@ -44,7 +44,7 @@ export const downloadableDocuments = [
     category: "Anciens sujets d'examens",
     type: "pdf",
     sourceFile: "epreuve 4.pdf",
-    price: null,
+    price: "",
     url: "/media/documents/epreuve 4.pdf",
   },
   {
@@ -52,22 +52,22 @@ export const downloadableDocuments = [
     category: "Anciens sujets d'examens",
     type: "pdf",
     sourceFile: "epreuve 5.pdf",
-    price: null,
+    price: "",
     url: "/media/documents/epreuve 5.pdf",
   },
 ];
 
 export const documentOrder = {
   label: "Clique ici pour commander le coffret",
-  href: null,
+  href: "https://wa.me/237696504287",
 };
 
 export const freeDocuments = [
   {
     title: "Brochures",
     category: "Informations générales",
-    type: "À compléter",
-    url: null,
+    type: "information",
+    url: "",
   },
   {
     title: "Fiche d'inscription",
@@ -78,8 +78,8 @@ export const freeDocuments = [
   {
     title: "Informations générales",
     category: "Informations générales",
-    type: "À compléter",
-    url: null,
+    type: "information",
+    url: "",
   },
 ];
 

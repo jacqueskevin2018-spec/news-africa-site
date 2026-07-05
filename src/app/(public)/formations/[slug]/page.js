@@ -33,12 +33,13 @@ export default async function FormationDetailPage({ params }) {
   }
 
   const blocks = [
-    ["Présentation", program.description ?? "À compléter"],
-    ["Objectifs", "À compléter"],
-    ["Programme", program.modules.length ? program.modules.join(", ") : "À compléter"],
-    ["Compétences obtenues", "À compléter"],
-    ["Débouchés", "À compléter"],
-    ["Conditions d'accès", "À compléter"],
+    ["Présentation", program.description],
+    ["Objectifs", program.objectives],
+    ["Programme", program.modules],
+    ["Compétences obtenues", program.skills],
+    ["Débouchés", program.careers],
+    ["Conditions d'accès", program.admission],
+    ["Certification finale", program.certification],
   ];
   const image = formationImagesBySlug[program.slug] ?? fallbackFormationImage;
 
@@ -87,9 +88,20 @@ export default async function FormationDetailPage({ params }) {
                   <h2 className="text-xl font-semibold text-[var(--color-ink)]">
                     {title}
                   </h2>
-                  <p className="mt-4 text-sm leading-7 text-[var(--color-muted)]">
-                    {displayText(value)}
-                  </p>
+                  {Array.isArray(value) ? (
+                    <ul className="mt-4 grid gap-2 text-sm leading-7 text-[var(--color-muted)]">
+                      {value.map((item) => (
+                        <li className="flex gap-2" key={item}>
+                          <span className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-gold)]" />
+                          <span>{displayText(item)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="mt-4 text-sm leading-7 text-[var(--color-muted)]">
+                      {displayText(value)}
+                    </p>
+                  )}
                 </article>
               ))}
             </div>

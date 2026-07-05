@@ -32,6 +32,21 @@ export default async function ServiceDetailPage({ params }) {
     notFound();
   }
   const image = serviceImagesBySlug[service.slug] ?? fallbackServiceImage;
+  const blocks = [
+    ["Présentation", service.description],
+    [
+      "Prestations incluses",
+      "Analyse du besoin, préparation de l'intervention, exécution technique et contrôle de la qualité des travaux.",
+    ],
+    [
+      "Domaines d'intervention",
+      "NEWS AFRICA intervient sur les projets professionnels, institutionnels et résidentiels au Cameroun.",
+    ],
+    [
+      "Réalisations liées",
+      "Les interventions sont conduites avec une attention particulière à la sécurité, à la finition et à la durabilité.",
+    ],
+  ];
 
   return (
     <SiteShell>
@@ -67,8 +82,8 @@ export default async function ServiceDetailPage({ params }) {
 
         <section className="bg-white py-16 sm:py-24">
           <Container className="grid gap-5 lg:grid-cols-2">
-            {["Présentation", "Prestations incluses", "Domaines d'intervention", "Réalisations liées"].map(
-              (title) => (
+            {blocks.map(
+              ([title, value]) => (
                 <article
                   className="rounded-lg border border-[var(--color-line)] bg-white p-6 shadow-sm"
                   key={title}
@@ -77,7 +92,7 @@ export default async function ServiceDetailPage({ params }) {
                     {title}
                   </h2>
                   <p className="mt-4 text-sm leading-7 text-[var(--color-muted)]">
-                    À compléter
+                    {displayText(value)}
                   </p>
                 </article>
               ),

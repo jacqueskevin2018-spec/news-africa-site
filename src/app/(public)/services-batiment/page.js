@@ -85,7 +85,7 @@ export default function ServicesBatimentPage() {
                       {displayText(service.title)}
                     </h2>
                     <p className="mt-3 text-sm leading-6 text-[var(--color-muted)]">
-                      {displayText(service.description ?? "À compléter")}
+                      {displayText(service.description)}
                     </p>
                     <Button
                       className="mt-6"
@@ -141,7 +141,7 @@ export default function ServicesBatimentPage() {
         <section className="bg-white py-16 sm:py-24" id="devis">
           <Container className="grid gap-8 lg:grid-cols-[0.8fr_1fr] lg:items-start">
             <SectionHeading
-              description="À compléter"
+              description="Présentez votre besoin à NEWS AFRICA afin de préparer une intervention adaptée à votre projet."
               eyebrow="Demande devis"
               title="Préparer votre projet"
             />
