@@ -3,7 +3,10 @@ import { SiteShell } from "@/components/layout/site-shell";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { trainingPrograms } from "@/content/training";
+import { fallbackFormationImage, formationImagesBySlug } from "@/lib/media";
 import { displayText } from "@/lib/text";
+import { formationRegistrationUrl } from "@/lib/whatsapp";
+import Image from "next/image";
 
 export function generateStaticParams() {
   return trainingPrograms.map((program) => ({
@@ -37,23 +40,38 @@ export default async function FormationDetailPage({ params }) {
     ["Débouchés", "À compléter"],
     ["Conditions d'accès", "À compléter"],
   ];
+  const image = formationImagesBySlug[program.slug] ?? fallbackFormationImage;
 
   return (
     <SiteShell>
       <main>
         <section className="bg-[var(--color-forest)] py-16 text-white sm:py-24">
-          <Container>
-            <p className="text-sm font-bold uppercase text-[var(--color-gold)]">
-              Formation
-            </p>
-            <h1 className="mt-4 max-w-4xl text-4xl font-semibold sm:text-5xl">
-              {displayText(program.title)}
-            </h1>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button href="/contact">{"S'inscrire"}</Button>
-              <Button href="/formations" variant="secondary">
-                Retour aux formations
-              </Button>
+          <Container className="grid gap-10 lg:grid-cols-[1fr_0.8fr] lg:items-center">
+            <div>
+              <p className="text-sm font-bold uppercase text-[var(--color-gold)]">
+                Formation
+              </p>
+              <h1 className="mt-4 max-w-4xl text-4xl font-semibold sm:text-5xl">
+                {displayText(program.title)}
+              </h1>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Button href={formationRegistrationUrl(displayText(program.title))}>
+                  Inscription formation
+                </Button>
+                <Button href="/formations" variant="secondary">
+                  Retour aux formations
+                </Button>
+              </div>
+            </div>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-white/14">
+              <Image
+                alt={image.alt}
+                className="object-cover"
+                fill
+                priority
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                src={image.src}
+              />
             </div>
           </Container>
         </section>

@@ -11,16 +11,34 @@ const variants = {
     "bg-[var(--color-forest)] text-white hover:bg-[#0d3020]",
 };
 
-export function Button({ href, children, variant = "primary", className = "" }) {
+export function Button({
+  href,
+  children,
+  variant = "primary",
+  className = "",
+  target,
+  rel,
+  type,
+}) {
   const classes = `inline-flex min-h-11 items-center justify-center rounded-md px-5 py-3 text-sm font-semibold transition ${variants[variant]} ${className}`;
+  const isExternal = typeof href === "string" && href.startsWith("http");
 
   if (href) {
     return (
-      <Link className={classes} href={href}>
+      <Link
+        className={classes}
+        href={href}
+        rel={rel ?? (isExternal ? "noopener noreferrer" : undefined)}
+        target={target ?? (isExternal ? "_blank" : undefined)}
+      >
         {children}
       </Link>
     );
   }
 
-  return <button className={classes}>{children}</button>;
+  return (
+    <button className={classes} type={type ?? "button"}>
+      {children}
+    </button>
+  );
 }

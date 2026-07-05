@@ -8,6 +8,7 @@ import {
   premiumExamBank,
 } from "@/content/documents";
 import { displayText } from "@/lib/text";
+import { examBankAccessMessage, whatsappUrl } from "@/lib/whatsapp";
 
 export const metadata = {
   title: "Documents",
@@ -55,6 +56,11 @@ export default function DocumentsPage() {
                   <h2 className="mt-3 text-xl font-semibold text-[var(--color-ink)]">
                     {displayText(document.title)}
                   </h2>
+                  {document.url ? (
+                    <Button className="mt-5" href={document.url} variant="light">
+                      Voir le document
+                    </Button>
+                  ) : null}
                 </article>
               ))}
             </div>
@@ -94,6 +100,13 @@ export default function DocumentsPage() {
                 />
                 <Button>Déverrouiller</Button>
               </div>
+              <Button
+                className="mt-4 w-full"
+                href={whatsappUrl(examBankAccessMessage)}
+                variant="dark"
+              >
+                {"Demander le code d'accès"}
+              </Button>
               <div className="mt-8 grid gap-3">
                 {premiumDocuments.map((document) => (
                   <div

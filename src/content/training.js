@@ -141,32 +141,32 @@ export const trainingWorkshops = [
   {
     title: "Atelier QHSE",
     description: "À compléter",
-    image: "/media/training/atelier-pratique.jpg",
+    image: "/media/formations/qhse/qhse.jpg",
   },
   {
     title: "Atelier bâtiment",
     description: "À compléter",
-    image: "/media/services/nos-realisations.jpg",
+    image: "/media/ateliers/atelier-btp.jpg",
   },
   {
     title: "Atelier électricité",
     description: "À compléter",
-    image: "/media/services/image-1.jpg",
+    image: "/media/formations/electricité/electricite.jpg",
   },
   {
     title: "Atelier plomberie",
     description: "À compléter",
-    image: "/media/training/image-etudiant-2.jpg",
+    image: "/media/services/plomberie/plomberie (2).jpeg",
   },
   {
     title: "Atelier Staff",
     description: "À compléter",
-    image: "/media/training/atelier-pratique.jpg",
+    image: "/media/formations/Staff/staff 3.jpeg",
   },
   {
     title: "Atelier informatique",
     description: "À compléter",
-    image: "/media/training/image-etudiant-3.jpg",
+    image: "/media/formations/informatique/informatique.jpg",
   },
 ];
 
@@ -175,6 +175,6 @@ export const trainingDocuments = [
     title: "Fiche d'inscription",
     type: "pdf",
     sourceFile: "fiche dinscription.pdf",
-    url: null,
+    url: "/media/documents/fiche-inscription.pdf.pdf",
   },
 ];

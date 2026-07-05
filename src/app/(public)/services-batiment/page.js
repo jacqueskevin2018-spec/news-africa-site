@@ -8,18 +8,19 @@ import {
   buildingServices,
   buildingServicesOverview,
 } from "@/content/building-services";
+import {
+  fallbackServiceImage,
+  heroImages,
+  projectImages,
+  serviceImagesBySlug,
+} from "@/lib/media";
 import { displayText } from "@/lib/text";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 export const metadata = {
   title: "Services Bâtiment",
   description: "",
 };
-
-const projectImages = [
-  "/media/services/nos-realisations.jpg",
-  "/media/services/nos-realisations-2.jpg",
-  "/media/services/image-1.jpg",
-];
 
 export default function ServicesBatimentPage() {
   return (
@@ -37,18 +38,18 @@ export default function ServicesBatimentPage() {
               <p className="mt-5 max-w-2xl text-lg leading-8 text-white/78">
                 {displayText(buildingServicesOverview.positioning)}
               </p>
-              <Button className="mt-8" href="#devis">
+              <Button className="mt-8" href={whatsappUrl("Bonjour NEWS AFRICA, je souhaite demander les informations sur vos services bâtiment.")}>
                 Demande devis
               </Button>
             </div>
             <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-white/14">
               <Image
-                alt=""
+                alt={heroImages.building.alt}
                 className="object-cover"
                 fill
                 priority
                 sizes="(min-width: 1024px) 40vw, 100vw"
-                src="/media/services/nos-realisations.jpg"
+                src={heroImages.building.src}
               />
             </div>
           </Container>
@@ -62,26 +63,41 @@ export default function ServicesBatimentPage() {
               title="Services disponibles"
             />
             <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {buildingServices.map((service) => (
+              {buildingServices.map((service) => {
+                const image = serviceImagesBySlug[service.slug] ?? fallbackServiceImage;
+
+                return (
                 <article
-                  className="rounded-lg border border-[var(--color-line)] bg-white p-6 shadow-sm transition hover:border-[var(--color-gold)]"
+                  className="overflow-hidden rounded-lg border border-[var(--color-line)] bg-white shadow-sm transition hover:border-[var(--color-gold)]"
                   key={service.slug}
                 >
-                  <h2 className="text-xl font-semibold text-[var(--color-ink)]">
-                    {displayText(service.title)}
-                  </h2>
-                  <p className="mt-3 text-sm leading-6 text-[var(--color-muted)]">
-                    {displayText(service.description ?? "À compléter")}
-                  </p>
-                  <Button
-                    className="mt-6"
-                    href={`/services-batiment/${service.slug}`}
-                    variant="light"
-                  >
-                    Découvrir
-                  </Button>
+                  <div className="relative aspect-[16/10]">
+                    <Image
+                      alt={image.alt}
+                      className="object-cover"
+                      fill
+                      sizes="(min-width: 1024px) 33vw, 100vw"
+                      src={image.src}
+                    />
+                  </div>
+                  <div className="p-6">
+                    <h2 className="text-xl font-semibold text-[var(--color-ink)]">
+                      {displayText(service.title)}
+                    </h2>
+                    <p className="mt-3 text-sm leading-6 text-[var(--color-muted)]">
+                      {displayText(service.description ?? "À compléter")}
+                    </p>
+                    <Button
+                      className="mt-6"
+                      href={`/services-batiment/${service.slug}`}
+                      variant="light"
+                    >
+                      Découvrir
+                    </Button>
+                  </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
           </Container>
         </section>
@@ -101,11 +117,11 @@ export default function ServicesBatimentPage() {
                 >
                   <div className="relative aspect-[16/10]">
                     <Image
-                      alt=""
+                      alt={projectImages[index % projectImages.length].alt}
                       className="object-cover"
                       fill
                       sizes="420px"
-                      src={projectImages[index % projectImages.length]}
+                      src={projectImages[index % projectImages.length].src}
                     />
                   </div>
                   <div className="p-6">
@@ -134,7 +150,9 @@ export default function ServicesBatimentPage() {
               <input className="rounded-md border border-[var(--color-line)] px-4 py-3" placeholder="Téléphone" />
               <input className="rounded-md border border-[var(--color-line)] px-4 py-3" placeholder="Service demandé" />
               <textarea className="min-h-32 rounded-md border border-[var(--color-line)] px-4 py-3" placeholder="Message" />
-              <Button>Envoyer la demande</Button>
+              <Button href={whatsappUrl("Bonjour NEWS AFRICA, je souhaite demander les informations sur vos services bâtiment.")}>
+                Demander les informations
+              </Button>
             </form>
           </Container>
         </section>

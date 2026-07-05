@@ -9,8 +9,10 @@ import {
   moodleCourses,
   moodleOverview,
 } from "@/content/moodle";
+import { heroImages } from "@/lib/media";
 import { trainingPrograms } from "@/content/training";
 import { displayText } from "@/lib/text";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 export const metadata = {
   title: "Moodle",
@@ -36,18 +38,21 @@ export default function MoodlePage() {
               <p className="mt-5 max-w-2xl text-lg leading-8 text-white/78">
                 À compléter
               </p>
-              <Button className="mt-8" href={access?.url ?? "#"}>
-                Accéder plateforme Moodle
+              <Button
+                className="mt-8"
+                href={access?.url ?? whatsappUrl("Bonjour NEWS AFRICA, je souhaite rejoindre un cours en ligne. Merci de me donner les informations.")}
+              >
+                Rejoindre un cours
               </Button>
             </div>
             <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-white/14">
               <Image
-                alt=""
+                alt={heroImages.moodle.alt}
                 className="object-cover"
                 fill
                 priority
                 sizes="(min-width: 1024px) 40vw, 100vw"
-                src="/media/home/domain-moodle.png"
+                src={heroImages.moodle.src}
               />
             </div>
           </Container>

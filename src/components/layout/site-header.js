@@ -1,12 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
 import { navigationItems } from "@/content/navigation";
 import { siteIdentity } from "@/content/site";
 import { displayText } from "@/lib/text";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { siteLogo } from "@/lib/media";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 const navLabels = {
   "/": "Accueil",
@@ -29,8 +32,14 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-white/10 bg-[rgba(18,63,42,0.94)] text-white backdrop-blur-xl">
       <Container className="flex min-h-20 items-center justify-between gap-4">
         <Link className="flex min-w-0 items-center gap-3" href="/">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-[var(--color-gold)] text-sm font-black text-[var(--color-ink)]">
-            NA
+          <span className="relative flex h-12 w-12 shrink-0 overflow-hidden rounded-md bg-white">
+            <Image
+              alt={siteLogo.alt}
+              className="object-contain p-1"
+              fill
+              sizes="48px"
+              src={siteLogo.src}
+            />
           </span>
           <span className="min-w-0">
             <span className="block truncate text-sm font-bold tracking-wide">
@@ -55,7 +64,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden lg:block">
-          <Button href="/contact" variant="primary">
+          <Button href={whatsappUrl()} variant="primary">
             {"S'inscrire"}
           </Button>
         </div>
@@ -88,7 +97,7 @@ export function SiteHeader() {
                 {item.label}
               </Link>
             ))}
-            <Button className="mt-3 w-full" href="/contact" variant="primary">
+            <Button className="mt-3 w-full" href={whatsappUrl()} variant="primary">
               {"S'inscrire"}
             </Button>
           </Container>

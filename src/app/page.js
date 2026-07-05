@@ -12,33 +12,38 @@ import { moodleAccessPoints, moodleOverview } from "@/content/moodle";
 import { projects } from "@/content/projects";
 import { siteIdentity, siteValues } from "@/content/site";
 import { trainingOverview, trainingPrograms } from "@/content/training";
+import {
+  fallbackFormationImage,
+  formationImagesBySlug,
+  heroImages,
+  projectImages,
+  serviceImagesBySlug,
+} from "@/lib/media";
 import { displayText } from "@/lib/text";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 const domainCards = [
   {
     title: "FORMATION PROFESSIONNELLE",
     description: trainingOverview.positioning,
     href: "/formations",
-    image: "/media/home/domain-training.jpg",
+    image: formationImagesBySlug.qhse.src,
+    alt: formationImagesBySlug.qhse.alt,
   },
   {
     title: "SERVICES BÂTIMENT",
     description: buildingServicesOverview.positioning,
     href: "/services-batiment",
-    image: "/media/home/domain-building.jpg",
+    image: serviceImagesBySlug["climatisation-batiment"].src,
+    alt: serviceImagesBySlug["climatisation-batiment"].alt,
   },
   {
     title: "COURS EN LIGNE",
     description: moodleOverview.title,
     href: "/moodle",
-    image: "/media/home/domain-moodle.png",
+    image: heroImages.moodle.src,
+    alt: heroImages.moodle.alt,
   },
-];
-
-const realizationImages = [
-  "/media/gallery/3d.jpg",
-  "/media/gallery/image-etudiant-1.jpg",
-  "/media/gallery/nos-realisations-2.jpg",
 ];
 
 export default function HomePage() {
@@ -69,12 +74,12 @@ function Hero() {
   return (
     <section className="relative isolate min-h-[calc(100vh-80px)] bg-[var(--color-forest)] text-white">
       <Image
-        alt=""
+        alt={heroImages.home.alt}
         className="absolute inset-0 -z-20 h-full w-full object-cover"
         fill
         priority
         sizes="100vw"
-        src="/media/home/hero-training.jpg"
+        src={heroImages.home.src}
       />
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(18,63,42,0.94),rgba(18,63,42,0.74),rgba(18,63,42,0.25))]" />
       <Container className="flex min-h-[calc(100vh-80px)] items-center py-16 sm:py-20">
@@ -92,7 +97,7 @@ function Hero() {
             {displayText(homeHero.statement)}
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button href="/contact">{"S'inscrire"}</Button>
+            <Button href={whatsappUrl()}>{"S'inscrire"}</Button>
             <Button href="/formations" variant="secondary">
               Formations
             </Button>
@@ -133,7 +138,7 @@ function DomainsSection() {
             >
               <div className="relative aspect-[4/3] overflow-hidden">
                 <Image
-                  alt=""
+                  alt={card.alt}
                   className="object-cover transition duration-500 group-hover:scale-105"
                   fill
                   sizes="(min-width: 1024px) 33vw, 100vw"
@@ -174,6 +179,15 @@ function TrainingSection() {
               className="rounded-lg border border-[var(--color-line)] bg-white p-6 shadow-sm transition hover:border-[var(--color-gold)]"
               key={program.slug}
             >
+              <div className="relative mb-5 aspect-[16/10] overflow-hidden rounded-md">
+                <Image
+                  alt={(formationImagesBySlug[program.slug] ?? fallbackFormationImage).alt}
+                  className="object-cover"
+                  fill
+                  sizes="(min-width: 1024px) 25vw, 50vw"
+                  src={(formationImagesBySlug[program.slug] ?? fallbackFormationImage).src}
+                />
+              </div>
               <p className="text-xs font-bold uppercase text-[var(--color-emerald)]">
                 Formation
               </p>
@@ -237,11 +251,11 @@ function RealizationsSection({ items }) {
             >
               <div className="relative aspect-[16/10]">
                 <Image
-                  alt=""
+                  alt={projectImages[index % projectImages.length].alt}
                   className="object-cover"
                   fill
                   sizes="420px"
-                  src={realizationImages[index % realizationImages.length]}
+                  src={projectImages[index % projectImages.length].src}
                 />
               </div>
               <div className="p-6">
@@ -277,17 +291,21 @@ function MoodleSection() {
             <p className="mt-4 text-base leading-7 text-[var(--color-muted)]">
               {displayText(moodleOverview.title)}
             </p>
-            <Button className="mt-7" href={access?.url ?? "/moodle"} variant="dark">
-              Accéder à Moodle
+            <Button
+              className="mt-7"
+              href={access?.url ?? whatsappUrl("Bonjour NEWS AFRICA, je souhaite rejoindre un cours en ligne. Merci de me donner les informations.")}
+              variant="dark"
+            >
+              Rejoindre un cours
             </Button>
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
             <Image
-              alt=""
+              alt={heroImages.moodle.alt}
               className="object-cover"
               fill
               sizes="(min-width: 1024px) 40vw, 100vw"
-              src="/media/home/domain-moodle.png"
+              src={heroImages.moodle.src}
             />
           </div>
         </div>
@@ -352,8 +370,8 @@ function ContactSection() {
             ))}
           </div>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <Button href="/contact">Contact</Button>
-            <Button href="#contact" variant="secondary">
+            <Button href={whatsappUrl()}>Demander les informations</Button>
+            <Button href={whatsappUrl()} variant="secondary">
               WhatsApp
             </Button>
           </div>

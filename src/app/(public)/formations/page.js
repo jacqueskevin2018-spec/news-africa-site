@@ -4,18 +4,27 @@ import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { trainingPrograms, trainingWorkshops } from "@/content/training";
+import {
+  fallbackFormationImage,
+  formationImagesBySlug,
+  heroImages,
+  workshopImages,
+} from "@/lib/media";
 import { displayText } from "@/lib/text";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 export const metadata = {
   title: "Formations",
   description: "",
 };
 
-const formationImages = [
-  "/media/training/atelier-pratique.jpg",
-  "/media/training/epoxy-3d.jpg",
-  "/media/services/image-1.jpg",
-  "/media/training/image-etudiant-2.jpg",
+const workshopImageList = [
+  workshopImages.qhse,
+  workshopImages.building,
+  workshopImages.electricity,
+  workshopImages.plumbing,
+  workshopImages.staff,
+  workshopImages.computing,
 ];
 
 export default function FormationsPage() {
@@ -36,19 +45,19 @@ export default function FormationsPage() {
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Button href="#catalogue">Découvrir nos filières</Button>
-                <Button href="/contact" variant="secondary">
+                <Button href={whatsappUrl()} variant="secondary">
                   {"S'inscrire"}
                 </Button>
               </div>
             </div>
             <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-white/14">
               <Image
-                alt=""
+                alt={heroImages.training.alt}
                 className="object-cover"
                 fill
                 priority
                 sizes="(min-width: 1024px) 40vw, 100vw"
-                src="/media/training/atelier-pratique.jpg"
+                src={heroImages.training.src}
               />
             </div>
           </Container>
@@ -62,18 +71,21 @@ export default function FormationsPage() {
               title="Filières disponibles"
             />
             <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {trainingPrograms.map((program, index) => (
+              {trainingPrograms.map((program) => {
+                const image = formationImagesBySlug[program.slug] ?? fallbackFormationImage;
+
+                return (
                 <article
                   className="overflow-hidden rounded-lg border border-[var(--color-line)] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
                   key={program.slug}
                 >
                   <div className="relative aspect-[16/10]">
                     <Image
-                      alt=""
+                      alt={image.alt}
                       className="object-cover"
                       fill
                       sizes="(min-width: 1024px) 33vw, 100vw"
-                      src={formationImages[index % formationImages.length]}
+                      src={image.src}
                     />
                   </div>
                   <div className="p-6">
@@ -100,7 +112,8 @@ export default function FormationsPage() {
                     </Button>
                   </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
           </Container>
         </section>
@@ -113,13 +126,16 @@ export default function FormationsPage() {
               title="Nos ateliers pratiques"
             />
             <div className="mt-10 flex snap-x gap-5 overflow-x-auto pb-4">
-              {trainingWorkshops.map((workshop) => (
+              {trainingWorkshops.map((workshop, index) => {
+                const image = workshopImageList[index % workshopImageList.length];
+
+                return (
                 <article
                   className="min-w-[82%] snap-start overflow-hidden rounded-lg border border-[var(--color-line)] bg-white shadow-sm sm:min-w-[360px]"
                   key={workshop.title}
                 >
                   <div className="relative aspect-[16/10]">
-                    <Image alt="" className="object-cover" fill sizes="360px" src={workshop.image} />
+                    <Image alt={image.alt} className="object-cover" fill sizes="360px" src={image.src} />
                   </div>
                   <div className="p-6">
                     <h3 className="text-xl font-semibold text-[var(--color-ink)]">
@@ -130,7 +146,8 @@ export default function FormationsPage() {
                     </p>
                   </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
           </Container>
         </section>
